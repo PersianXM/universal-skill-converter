@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>USC — Universal Skill Converter</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/static/app.css" />
+  </head>
+  <body>
+    <main class="desk">
+      <header class="brand">
+        <h1>USC</h1>
+        <p>Convert an agent skill from one ecosystem to another.</p>
+      </header>
+
+      <form id="convert-form" class="convert" novalidate>
+        <label class="field" for="content">
+          <span class="label">Skill</span>
+          <textarea
+            id="content"
+            name="content"
+            rows="12"
+            spellcheck="false"
+            placeholder="Paste SKILL.md here — or drop a .zip skill folder below."
+          ></textarea>
+        </label>
+
+        <label class="drop" id="dropzone" for="file">
+          <input id="file" name="file" type="file" accept=".zip,.md,.yaml,.yml,application/zip" />
+          <span id="drop-label">Drop zip / .md — or click to browse</span>
+        </label>
+
+        <div class="row">
+          <label class="field compact" for="source">
+            <span class="label">From</span>
+            <select id="source" name="source">
+              <option value="auto" selected>Auto-detect</option>
+              <option value="claude">Claude</option>
+              <option value="cursor">Cursor</option>
+              <option value="codex">Codex</option>
+              <option value="vscode">VS Code</option>
+              <option value="generic">Generic</option>
+              <option value="usir">USIR</option>
+            </select>
+          </label>
+
+          <label class="field compact" for="target">
+            <span class="label">To</span>
+            <select id="target" name="target" required>
+              <option value="cursor" selected>Cursor</option>
+              <option value="claude">Claude</option>
+              <option value="codex">Codex</option>
+              <option value="vscode">VS Code</option>
+              <option value="generic">Generic</option>
+              <option value="usir">USIR</option>
+            </select>
+          </label>
+        </div>
+
+        <label class="check">
+          <input type="checkbox" id="optimize" name="optimize_flag" value="true" />
+          <span>Optimize before convert</span>
+        </label>
+
+        <div class="actions">
+          <button type="submit" id="convert-btn" class="primary">Convert</button>
+          <button type="button" id="analyze-btn" class="ghost">Analyze only</button>
+        </div>
+
+        <p id="form-error" class="error" hidden></p>
+      </form>
+
+      <section id="result" class="result" hidden aria-live="polite">
+        <div class="result-head">
+          <h2 id="result-title">Ready</h2>
+          <button type="button" id="download-btn" class="primary" hidden>Download zip</button>
+        </div>
+        <pre id="result-body" class="report"></pre>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
